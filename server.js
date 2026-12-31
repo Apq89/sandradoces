@@ -7,9 +7,17 @@ const path = require("node:path");
 const { DatabaseSync } = require("node:sqlite");
 
 const ROOT = __dirname;
-const ASSET_ROOT = path.join(ROOT, "Sandra marca 2027_1");
+const BRAND_ROOT = path.join(ROOT, "assets", "brand");
 const DEFAULT_DATABASE = path.join(ROOT, "data", "sandra.sqlite");
 const MAX_BODY_BYTES = 12 * 1024;
+const BRAND_FILES = new Set([
+  "sandra-horizontal.svg",
+  "sandra.svg",
+  "sandra-icon.svg",
+  "selo-tijolo.svg",
+  "padrao-arcos.svg",
+  "padrao-ondas.svg",
+]);
 const ROOT_FILES = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
@@ -151,26 +159,17 @@ function getStaticFile(pathname) {
     return path.join(ROOT, rootFile);
   }
 
-  const assetPrefix = "/Sandra marca 2027_1/";
-  if (!pathname.startsWith(assetPrefix)) {
+  const brandPrefix = "/assets/brand/";
+  if (!pathname.startsWith(brandPrefix)) {
     return null;
   }
 
-  const relativePath = pathname.slice(assetPrefix.length);
-  if (
-    relativePath.includes("\\") ||
-    relativePath.split("/").some((part) => part === "" || part === "." || part === "..") ||
-    !/^(Logotipo|Padroes|Selo e icones)\/[\p{L}\p{N} _.-]+\.(svg|png)$/u.test(relativePath)
-  ) {
+  const fileName = pathname.slice(brandPrefix.length);
+  if (!BRAND_FILES.has(fileName)) {
     return null;
   }
 
-  const resolvedPath = path.resolve(ASSET_ROOT, relativePath);
-  const relativeToAssets = path.relative(ASSET_ROOT, resolvedPath);
-  if (relativeToAssets.startsWith("..") || path.isAbsolute(relativeToAssets)) {
-    return null;
-  }
-  return resolvedPath;
+  return path.join(BRAND_ROOT, fileName);
 }
 
 async function serveStaticFile(request, response, pathname) {

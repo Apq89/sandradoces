@@ -32,6 +32,10 @@ test("serves the site and reports API health", async (t) => {
   const health = await fetch(`${baseUrl}/api/health`);
   assert.equal(health.status, 200);
   assert.deepEqual(await health.json(), { status: "ok" });
+
+  const brandAsset = await fetch(`${baseUrl}/assets/brand/padrao-arcos.svg`);
+  assert.equal(brandAsset.status, 200);
+  assert.match(brandAsset.headers.get("content-type"), /image\/svg\+xml/);
 });
 
 test("valid contact requests are saved to SQLite", async (t) => {

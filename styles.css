@@ -644,7 +644,7 @@ a {
 .pattern-divider {
   height: 76px;
   background-color: var(--blue);
-  background-image: url("Sandra%20marca%202027_1/Padroes/Ondas.svg");
+  background-image: url("/assets/brand/padrao-ondas.svg");
   background-position: center 43%;
   background-repeat: repeat-x;
   background-size: 108px 108px;

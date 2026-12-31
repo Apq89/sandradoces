@@ -24,4 +24,4 @@ Executar os testes com `npm test`.
 - Atualize as descrições e categorias de doces em `index.html` para refletir o catálogo real.
 - Reveja a secção de encomendas, a política de privacidade e o período de retenção dos pedidos antes de recolher dados reais.
 - Confirme o texto, o título e a descrição para motores de pesquisa.
-- Os ficheiros originais da marca estão em `Sandra marca 2027_1/`; o site usa os logótipos e os padrões Arcos e Ondas diretamente desses recursos.
+- Os ficheiros originais da marca estão em `Sandra marca 2027_1/`. As cópias usadas pelo site estão reunidas em `assets/brand/` (logótipos, selo e padrões Arcos e Ondas).
