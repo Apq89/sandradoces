@@ -30,7 +30,8 @@ test("serves the site and reports API health", async (t) => {
   const html = await page.text();
   assert.match(html, /Sandriinha/);
   assert.match(html, /Queijinhos de amêndoa/);
-  assert.match(html, /Bancas 140 e 141/);
+  assert.equal((html.match(/Bancas 140 e 141/g) || []).length, 1);
+  assert.equal((html.match(/Avenida 5 de Outubro/g) || []).length, 1);
 
   const health = await fetch(`${baseUrl}/api/health`);
   assert.equal(health.status, 200);
@@ -39,6 +40,10 @@ test("serves the site and reports API health", async (t) => {
   const brandAsset = await fetch(`${baseUrl}/assets/brand/padrao-arcos.svg`);
   assert.equal(brandAsset.status, 200);
   assert.match(brandAsset.headers.get("content-type"), /image\/svg\+xml/);
+
+  const portrait = await fetch(`${baseUrl}/assets/photos/chef-sandriinha.png`);
+  assert.equal(portrait.status, 200);
+  assert.match(portrait.headers.get("content-type"), /image\/png/);
 });
 
 test("valid contact requests are saved to SQLite", async (t) => {

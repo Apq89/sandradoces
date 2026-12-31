@@ -26,4 +26,4 @@ O formulário guarda os pedidos na base SQLite local; não envia notificações.
 - Telefone, email, horário e zonas de entrega não constavam do conteúdo de origem; adicione-os quando os tiver.
 - Reveja a política de privacidade e o período de retenção dos pedidos antes de recolher dados reais.
 - Confirme o texto, o título e a descrição para motores de pesquisa.
-- Os ficheiros originais da marca estão em `Sandra marca 2027_1/`. As cópias usadas pelo site estão reunidas em `assets/brand/` (logótipos, selo e padrões Arcos e Ondas).
+- Os recursos gráficos do site estão em `assets/brand/` e `assets/photos/` (logótipos, padrões e retrato).

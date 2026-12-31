@@ -349,9 +349,9 @@ a {
 
 .intro-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: end;
-  gap: 3rem;
+  grid-template-columns: 1.05fr 0.68fr 0.97fr;
+  align-items: center;
+  gap: 2rem;
 }
 
 .intro h2,
@@ -361,10 +361,37 @@ a {
   font-size: clamp(3.2rem, 6.5vw, 6rem);
 }
 
+.intro-grid h2 {
+  font-size: clamp(3rem, 5vw, 4.4rem);
+}
+
 .intro h2 em,
 .section-heading h2 em,
 .closing h2 em {
   color: var(--terracotta);
+}
+
+.intro-portrait {
+  min-width: 0;
+  margin: 0;
+}
+
+.intro-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 0 0;
+  background: var(--brown);
+  object-fit: cover;
+  object-position: center;
+}
+
+.intro-portrait figcaption {
+  padding-top: 0.7rem;
+  color: #755e50;
+  font-size: 0.62rem;
+  letter-spacing: 0.035em;
+  text-align: center;
 }
 
 .intro-copy {
@@ -861,19 +888,6 @@ a {
   color: #a22218;
 }
 
-.contact-note {
-  margin: 0.5rem 0 0;
-  color: #755e50;
-  font-size: 0.7rem;
-  line-height: 1.6;
-}
-
-.contact-note a {
-  color: var(--terracotta);
-  font-weight: 700;
-  text-underline-offset: 0.2em;
-}
-
 .closing-aside {
   align-self: end;
   padding: 1.35rem;
@@ -1049,7 +1063,17 @@ address {
   }
 
   .intro-grid {
+    grid-template-columns: 1fr 0.85fr;
     gap: 2rem;
+  }
+
+  .intro-grid h2 {
+    font-size: clamp(3rem, 6.5vw, 4.4rem);
+  }
+
+  .intro-copy {
+    grid-column: 1 / -1;
+    max-width: 650px;
   }
 
   .treat-art {
@@ -1144,6 +1168,16 @@ address {
   .intro-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+
+  .intro-grid h2 {
+    font-size: clamp(3.4rem, 15vw, 5.2rem);
+  }
+
+  .intro-portrait {
+    grid-row: 2;
+    width: min(270px, 75%);
+    justify-self: center;
   }
 
   .intro h2,

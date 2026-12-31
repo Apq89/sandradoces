@@ -8,6 +8,7 @@ const { DatabaseSync } = require("node:sqlite");
 
 const ROOT = __dirname;
 const BRAND_ROOT = path.join(ROOT, "assets", "brand");
+const PHOTO_ROOT = path.join(ROOT, "assets", "photos");
 const DEFAULT_DATABASE = path.join(ROOT, "data", "sandra.sqlite");
 const MAX_BODY_BYTES = 12 * 1024;
 const BRAND_FILES = new Set([
@@ -157,6 +158,10 @@ function getStaticFile(pathname) {
   const rootFile = ROOT_FILES.get(pathname);
   if (rootFile) {
     return path.join(ROOT, rootFile);
+  }
+
+  if (pathname === "/assets/photos/chef-sandriinha.png") {
+    return path.join(PHOTO_ROOT, "chef-sandriinha.png");
   }
 
   const brandPrefix = "/assets/brand/";
