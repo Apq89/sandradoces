@@ -1,0 +1,13 @@
+{
+  "name": "sandra-doces-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site e API de pedidos para Sandra",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
