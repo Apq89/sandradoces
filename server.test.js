@@ -27,7 +27,10 @@ test("serves the site and reports API health", async (t) => {
 
   const page = await fetch(baseUrl);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Sandra/);
+  const html = await page.text();
+  assert.match(html, /Sandriinha/);
+  assert.match(html, /Queijinhos de amêndoa/);
+  assert.match(html, /Bancas 140 e 141/);
 
   const health = await fetch(`${baseUrl}/api/health`);
   assert.equal(health.status, 200);
@@ -53,7 +56,7 @@ test("valid contact requests are saved to SQLite", async (t) => {
   });
 
   assert.equal(response.status, 201);
-  assert.match((await response.json()).message, /Recebemos/);
+  assert.match((await response.json()).message, /Pedido guardado/);
   const saved = app.database.prepare("SELECT name, email, consented_at FROM contact_requests").get();
   assert.equal(saved.name, "Ana Silva");
   assert.equal(saved.email, "ana@example.pt");

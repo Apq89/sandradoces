@@ -252,7 +252,7 @@ function createApp({ databasePath = DEFAULT_DATABASE } = {}) {
         );
         sendJson(response, 201, {
           id: Number(insertResult.lastInsertRowid),
-          message: "Recebemos o seu pedido. Obrigado!",
+          message: "Pedido guardado. Para confirmar disponibilidade ou entrega, contacte-nos no Instagram.",
         });
         return;
       }
