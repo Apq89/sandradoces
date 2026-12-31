@@ -59,7 +59,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 88px;
+  min-height: 104px;
   padding: 0 clamp(1.4rem, 7vw, 7.5rem);
   background: var(--cream);
 }
@@ -71,7 +71,7 @@ a {
 
 .brand img {
   display: block;
-  width: clamp(150px, 16vw, 190px);
+  width: clamp(220px, 19vw, 270px);
   height: auto;
 }
 
@@ -274,18 +274,26 @@ a {
   right: 10%;
   display: grid;
   place-content: center;
-  width: 112px;
-  height: 112px;
+  width: 132px;
+  height: 132px;
   transform: rotate(9deg);
   border: 1px solid var(--cream);
   border-radius: 50%;
   background: var(--blue);
   color: var(--cream);
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   font-style: italic;
   line-height: 1.1;
   text-align: center;
+}
+
+.hero-stamp-logo {
+  justify-self: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.18rem;
+  border-radius: 10px;
 }
 
 .hero-stamp svg {
@@ -929,7 +937,7 @@ address {
 
 .footer-brand img {
   display: block;
-  width: 92px;
+  width: 120px;
   height: auto;
 }
 
@@ -959,8 +967,12 @@ address {
 
 @media (max-width: 850px) {
   .site-header {
-    min-height: 76px;
+    min-height: 92px;
     padding-inline: 1.5rem;
+  }
+
+  .brand img {
+    width: 230px;
   }
 
   .menu-toggle {
@@ -1101,9 +1113,14 @@ address {
   .hero-stamp {
     top: 9%;
     right: 8%;
-    width: 90px;
-    height: 90px;
-    font-size: 0.9rem;
+    width: 108px;
+    height: 108px;
+    font-size: 0.8rem;
+  }
+
+  .hero-stamp-logo {
+    width: 36px;
+    height: 36px;
   }
 
   .hero-caption {
@@ -1210,6 +1227,15 @@ address {
     flex-wrap: wrap;
     min-height: 84px;
     padding-inline: 1.25rem;
+  }
+
+  .site-header {
+    min-height: 84px;
+    padding-inline: 1.25rem;
+  }
+
+  .brand img {
+    width: 200px;
   }
 
   .site-footer p {
